@@ -36,6 +36,18 @@ function updateTodo(id, changes) {
   if (todo) Object.assign(todo, changes)
 }
 
+function setAllDone(done) {
+  todos.value.forEach(todo => {
+    todo.done = done
+  })
+}
+
+function invertSelection() {
+  todos.value.forEach(todo => {
+    todo.done = !todo.done
+  })
+}
+
 // filter 返回新数组，保留删除前的列表就能按原顺序撤销。
 function removeTodos(shouldRemove) {
   beforeDelete.value = todos.value
@@ -65,6 +77,8 @@ function undoDelete() {
       <TodoFilter
         :total="todos.length"
         :completed="completed"
+        @set-all="setAllDone"
+        @invert="invertSelection"
         @clear-completed="clearCompleted"
       />
       <div v-if="beforeDelete" class="notice" role="status">
