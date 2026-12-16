@@ -16,9 +16,11 @@ const todos = ref([
 ])
 
 const completed = computed(() => todos.value.filter(todo => todo.done).length)
+const beforeDelete = ref(null)
 let nextId = Math.max(...todos.value.map(todo => todo.id), 0) + 1
 
 function addTodo(title) {
+  beforeDelete.value = null
   todos.value.unshift({
     id: nextId++,
     title,
@@ -27,6 +29,26 @@ function addTodo(title) {
     starred: false,
   })
 }
+
+// filter 返回新数组，保留删除前的列表就能按原顺序撤销。
+function removeTodos(shouldRemove) {
+  beforeDelete.value = todos.value
+  todos.value = todos.value.filter(todo => !shouldRemove(todo))
+}
+
+function deleteTodo(id) {
+  removeTodos(todo => todo.id === id)
+}
+
+function clearCompleted() {
+  removeTodos(todo => todo.done)
+}
+
+function undoDelete() {
+  if (!beforeDelete.value) return
+  todos.value = beforeDelete.value
+  beforeDelete.value = null
+}
 </script>
 
 <template>
@@ -34,8 +56,16 @@ function addTodo(title) {
     <TodoHeader />
     <section class="sheet" aria-label="待办清单">
       <TodoInput @add="addTodo" />
-      <TodoFilter :total="todos.length" :completed="completed" />
-      <TodoList :todos="todos" />
+      <TodoFilter
+        :total="todos.length"
+        :completed="completed"
+        @clear-completed="clearCompleted"
+      />
+      <div v-if="beforeDelete" class="notice" role="status">
+        已删除 {{ beforeDelete.length - todos.length }} 条任务
+        <button type="button" @click="undoDelete">撤销</button>
+      </div>
+      <TodoList :todos="todos" @delete="deleteTodo" />
       <TodoProgress :total="todos.length" :completed="completed" />
     </section>
   </main>
@@ -56,6 +86,25 @@ function addTodo(title) {
   background: white;
   box-shadow: 5px 6px 0 var(--ink);
   overflow: hidden;
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px var(--gutter) 0;
+  padding: 4px 12px;
+  border-radius: 9px;
+  background: #fff9df;
+  font-size: 14px;
+}
+
+.notice button {
+  padding: 8px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
 }
 
 @media (max-width: 600px) {

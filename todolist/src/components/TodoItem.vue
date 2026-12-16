@@ -2,6 +2,8 @@
 defineProps({
   todo: { type: Object, required: true },
 })
+
+const emit = defineEmits(['delete'])
 </script>
 
 <template>
@@ -18,6 +20,17 @@ defineProps({
     >
       <path d="M11 3q1-2 2 0l2.6 5.3 5.7.8q2 .3.5 1.8l-4.1 4 .9 5.7q.4 2-1.5 1L12 19l-5.1 2.6q-1.9 1-1.5-1l.9-5.7-4.1-4Q.7 9.4 2.7 9l5.7-.8Z" />
     </svg>
+    <button
+      class="delete"
+      type="button"
+      :aria-label="'删除任务：' + todo.title"
+      title="删除任务"
+      @click="emit('delete')"
+    >
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 6h18M9 6V3h6v3M5.5 6l1 14q0 1 1.5 1h8q1.5 0 1.5-1l1-14M10 10v7m4-7v7" />
+      </svg>
+    </button>
   </li>
 </template>
 
@@ -84,6 +97,22 @@ defineProps({
 
 .star { width: 22px; height: 22px; color: #c1c1b9; }
 .starred { fill: var(--yellow); color: var(--ink); }
+
+.delete {
+  flex: none;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: 0 -7px;
+  border-radius: 9px;
+  color: #827f78;
+  cursor: pointer;
+}
+
+.delete:hover, .delete:focus-visible {
+  color: #b23b30;
+  background: #ffede9;
+}
 
 @media (max-width: 600px) {
   .task { gap: 10px; font-size: 14px; min-height: 63px; }
