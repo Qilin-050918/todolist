@@ -30,6 +30,12 @@ function addTodo(title) {
   })
 }
 
+function updateTodo(id, changes) {
+  const todo = todos.value.find(item => item.id === id)
+  // 保留任务对象，撤销删除时也能保留对其他任务的修改。
+  if (todo) Object.assign(todo, changes)
+}
+
 // filter 返回新数组，保留删除前的列表就能按原顺序撤销。
 function removeTodos(shouldRemove) {
   beforeDelete.value = todos.value
@@ -65,7 +71,7 @@ function undoDelete() {
         已删除 {{ beforeDelete.length - todos.length }} 条任务
         <button type="button" @click="undoDelete">撤销</button>
       </div>
-      <TodoList :todos="todos" @delete="deleteTodo" />
+      <TodoList :todos="todos" @update="updateTodo" @delete="deleteTodo" />
       <TodoProgress :total="todos.length" :completed="completed" />
     </section>
   </main>
