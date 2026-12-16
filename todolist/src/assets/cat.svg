@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 148" fill="none" stroke="#292821" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 星光 -->
+  <g fill="#ffcf43" stroke-width="2.4">
+    <path d="M30 48Q32 64 44 65Q31 68 30 82Q27 67 16 66Q28 63 30 48Z"/>
+    <path d="M197 14Q198 25 207 27Q198 29 197 40Q195 29 187 27Q196 25 197 14Z"/>
+  </g>
+  <g stroke-width="3"><path d="m53 28-7-10m-4 19-11-4"/></g>
+
+  <!-- 尾巴和身体 -->
+  <path fill="#ffbc60" d="M159 119C194 118 203 108 202 90C201 76 190 70 197 61C206 50 222 65 224 86Q226 105 213 119Z"/>
+  <path d="m204 88 12-3m-14 16 11 2" stroke="#df8133" stroke-width="5"/>
+  <path fill="#fffdf8" d="M95 119Q106 73 148 81Q189 81 199 119Z"/>
+
+  <!-- 猫耳和脸 -->
+  <path fill="#fffdf8" d="M59 61Q56 37 65 14Q69 5 77 11L105 32Q122 29 138 34L166 16Q174 11 176 22Q181 43 176 68C187 99 167 118 126 119H94C55 119 39 92 59 61Z"/>
+  <path fill="#ffbc60" stroke="none" d="M60.5 62Q57.5 38 66.5 15Q70 7 76 12.5L105 34Q110 33 117 33Q112 64 85 68Q65 70 53.5 86Q53 74 60.5 62Z"/>
+  <path fill="#ffbc60" stroke="none" d="M132 34.5L138 36L167 17.5Q173 13.5 174.5 23Q179 44 174.5 68L176.5 75Q145 72 132 34.5Z"/>
+  <path fill="#ff9886" stroke-width="2.4" d="M70 46Q70 36 73 26L88 38ZM153 41L167 31L168 51Z"/>
+  <path d="m93 36-6 8m13-4-5 7" stroke="#dc8038" stroke-width="4"/>
+  <g fill="#292821" stroke="none">
+    <ellipse cx="91" cy="77" rx="4" ry="5.5"/>
+    <ellipse cx="142" cy="77" rx="4" ry="5.5"/>
+    <path d="M112 81Q116 79 121 81Q121 84 116.5 86Q112 84 112 81"/>
+  </g>
+  <path d="M105 87Q110 94 116.5 85Q122 94 128 87" stroke-width="2.8"/>
+  <g fill="#ffad9a" stroke="none">
+    <ellipse cx="78" cy="88" rx="9" ry="5"/>
+    <ellipse cx="154" cy="88" rx="9" ry="5"/>
+  </g>
+  <path d="M61 83 42 79m19 12-17 3m126-12 16-4m-16 13 17 3" stroke-width="2.6"/>
+
+  <!-- 搭在清单上的爪子 -->
+  <path fill="#fffdf8" d="M62 120C62 97 98 98 98 120C98 143 62 142 62 120ZM136 120C136 98 172 98 172 120C172 143 136 142 136 120Z"/>
+  <path d="M74 134v-7m10 8v-8m64 7v-7m10 8v-8" stroke-width="2.5"/>
+</svg>
