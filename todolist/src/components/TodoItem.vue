@@ -80,6 +80,7 @@ defineProps({
 .tag[data-category="项目"] { color: #905790; background: #f7e8f8; }
 .tag[data-category="生活"] { color: #267557; background: #def5e9; }
 .tag[data-category="运动"] { color: #a45423; background: #ffebda; }
+.tag[data-category="其他"] { color: #615f57; background: #f3f3ef; }
 
 .star { width: 22px; height: 22px; color: #c1c1b9; }
 .starred { fill: var(--yellow); color: var(--ink); }

@@ -1,18 +1,41 @@
+<script setup>
+import { ref } from 'vue'
+
+const emit = defineEmits(['add'])
+const title = ref('')
+const input = ref(null)
+
+function submitTodo() {
+  const text = title.value.trim()
+  if (!text) return
+
+  emit('add', text)
+  title.value = ''
+  input.value.focus()
+}
+</script>
+
 <template>
-  <div class="composer">
+  <form class="composer" @submit.prevent="submitTodo">
     <label class="entry">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
         <path d="m4 16 12-12a3 3 0 0 1 4 4L8 20l-5 1ZM14 6l4 4" />
       </svg>
-      <input type="text" aria-label="新任务" placeholder="写下新的待办事项…" readonly />
+      <input
+        ref="input"
+        v-model="title"
+        type="text"
+        aria-label="新任务"
+        placeholder="写下新的待办事项…"
+      />
     </label>
-    <button class="add" disabled>
+    <button class="add" type="submit" :disabled="!title.trim()">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 4v16M4 12h16" />
       </svg>
       添加
     </button>
-  </div>
+  </form>
 </template>
 
 <style scoped>
@@ -36,7 +59,8 @@
   border-radius: 12px;
 }
 
-.entry input { width: 100%; min-width: 0; outline-color: #c99618; }
+.entry:focus-within { border-color: #c99618; box-shadow: 0 0 0 3px #ffda5440; }
+.entry input { width: 100%; min-width: 0; color: var(--ink); outline: none; }
 .entry input::placeholder { color: #898981; }
 
 .add {
@@ -51,6 +75,10 @@
 }
 
 .add .icon { stroke-width: 2.6; }
+.add:enabled { cursor: pointer; }
+.add:enabled:hover { background: #ffce32; }
+.add:enabled:active { transform: translate(2px, 3px); box-shadow: none; }
+.add:disabled { cursor: not-allowed; }
 
 @media (max-width: 600px) {
   .composer { gap: 9px; padding-top: 24px; }
