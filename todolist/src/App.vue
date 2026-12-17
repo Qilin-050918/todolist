@@ -9,7 +9,7 @@ import TodoProgress from './components/TodoProgress.vue'
 const todos = ref([
   { id: 1, title: '完成 Vue 3 待办清单页面', category: '学习', done: false, starred: true },
   { id: 2, title: '整理小组项目的需求文档', category: '项目', done: false, starred: true },
-  { id: 3, title: '去超市买牛奶和水果', category: '生活', done: false, starred: false },
+  { id: 3, title: '你好', category: '生活', done: false, starred: false },
   { id: 4, title: '傍晚慢跑 30 分钟', category: '运动', done: false, starred: false },
   { id: 5, title: '复习 HTML 和 CSS 基础', category: '学习', done: true, starred: false },
   { id: 6, title: '给阳台的绿植浇水', category: '生活', done: true, starred: false },
